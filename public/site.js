@@ -334,8 +334,6 @@
     const START = Date.parse('2026-12-31T19:30:00-08:00') // recepción, hora de Rosarito
     const END = Date.parse('2027-01-01T06:00:00-08:00')   // después de la fiesta se oculta todo
     if (Date.now() > END) {
-      const hv = $('#v') // pasada la fiesta, el inicio regresa a los delfines
-      if (hv && hv.dataset.afterSrc) { hv.poster = hv.dataset.afterPoster; hv.src = hv.dataset.afterSrc; hv.play().catch(() => {}) }
       document.querySelectorAll('[data-nye]').forEach((el) => { el.hidden = true; if (el.tagName === 'MAIN') el.removeAttribute('data-view') })
       if (location.hash === '#new-year') location.hash = '#home'
       return
@@ -362,11 +360,28 @@
       if (e.target.closest('[data-nye-buy]')) { e.preventDefault(); track('click', 'cta-gala'); if (location.hash !== '#new-year') { location.hash = '#new-year'; setTimeout(toForm, 250) } else toForm() }
     })
 
-    // Entrada suave de las tarjetas de la gala al hacer scroll.
+    // Video Winter Wonderland de la sección del inicio: solo corre mientras se ve.
+    document.querySelectorAll('video[data-ww-vid]').forEach((wv) => new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !e.target.closest('[hidden]')) wv.play().catch(() => {}); else wv.pause() }), { threshold: 0.1 }).observe(wv))
+
+    // Recuadros de cristal 3D: entran al hacer scroll y se inclinan con el mouse (el formulario no se inclina).
     const rv = document.querySelectorAll('.nye-head, .nye-prog > .g, .nye-split > .g')
+    rv.forEach((el) => el.classList.add('ww-3d'))
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = '0s' }, 1200) } }), { threshold: 0.12 })
       rv.forEach((el, i) => { el.classList.add('ww-rv'); el.style.transitionDelay = (i % 3) * 0.12 + 's'; io.observe(el) })
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        rv.forEach((el) => {
+          if (el.tagName === 'FORM') return
+          el.classList.add('ww-tilt')
+          el.addEventListener('pointermove', (e) => {
+            const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+            const k = r.width > 900 ? 3 : 7
+            el.classList.add('hov'); el.style.setProperty('--ry', ((x - 0.5) * k).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((0.5 - y) * k).toFixed(2) + 'deg')
+            el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%'); el.style.setProperty('--gl', '1')
+          })
+          el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); el.style.setProperty('--gl', '.5'); setTimeout(() => el.classList.remove('hov'), 200) })
+        })
+      }
     }
 
     // Boletos en la misma sección: cantidades, total y solicitud al equipo.

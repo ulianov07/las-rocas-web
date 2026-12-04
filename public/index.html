@@ -496,6 +496,15 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 .links>a.nye{border-color:rgba(127,224,176,.7);box-shadow:0 0 16px rgba(18,160,106,.45),inset 0 0 10px rgba(255,230,170,.18)}
 .ww-rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .ww-rv.in{opacity:1;transform:none}
+.nye-teaser{min-height:min(100svh,920px);display:grid;align-items:center}
+.ww-bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#04120e}
+.ww-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 48% at 50% 50%,rgba(3,14,11,.62),rgba(3,14,11,.12) 100%),linear-gradient(180deg,var(--ink) 0%,rgba(3,14,11,.2) 18%,rgba(3,14,11,.1) 60%,var(--ink) 100%)}
+.nye-teaser .lede{color:#f5f0e6}
+.ww-3d{position:relative;transform-style:preserve-3d;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(127,224,176,.06) 45%,rgba(4,26,20,.55))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(127,224,176,.2),0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(127,224,176,.08)}
+.ww-3d::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 45%);opacity:var(--gl,.5);transition:opacity .4s}
+.ww-3d>*{transform:translateZ(28px)}
+.ww-rv.in{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ww-tilt.hov{transition:opacity .9s ease,transform .18s ease-out}
 @media(prefers-reduced-motion:reduce){.ww-name{animation:none;background-position:30% 0}.ww-sparks i{animation:none;opacity:.6}.ww-rv{opacity:1;transform:none;transition:none}}
 .brand b,.brand span{white-space:nowrap}
 @media(min-width:1261px){.links>a,.more>summary{padding:10px 9px;font-size:12.5px}}
@@ -519,13 +528,13 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 <!-- ============ HOME ============ -->
 <main data-view="home">
  <header class="hero" id="hero">
-  <video id="v" src="wonderland.mp4" poster="wonderland.jpg" data-after-src="delfines.mp4" data-after-poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video id="v" src="delfines.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="wx g"><svg viewBox="0 0 24 24" fill="none" stroke="#cfae6b" stroke-width="1.2" width="34" height="34"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="t" id="wx-t">--°C</span><small id="wx-s">Rosarito, K38<br>&nbsp;</small></div>
   <div class="name"><h1>Las Rocas</h1><div class="rule"></div><p>Resort &amp; Spa · Rosarito</p></div>
  </header>
 
  <section class="nye-teaser sec" data-sec="ano-nuevo" data-nye>
-  <div class="photo-bg" style="background-image:url(nye-night.jpg);background-position:center 45%"></div><canvas class="nye-fw" aria-hidden="true"></canvas>
+  <video class="ww-bgv" src="wonderland.mp4" poster="wonderland.jpg" muted loop playsinline preload="metadata" aria-hidden="true" data-ww-vid></video><div class="ww-shade" aria-hidden="true"></div>
   <div class="wrap center">
    <div class="kick">December 31 · Las Rocas</div>
    <div class="ww-name">Winter Wonderland</div>
