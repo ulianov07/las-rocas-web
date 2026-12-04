@@ -334,6 +334,8 @@
     const START = Date.parse('2026-12-31T19:30:00-08:00') // recepción, hora de Rosarito
     const END = Date.parse('2027-01-01T06:00:00-08:00')   // después de la fiesta se oculta todo
     if (Date.now() > END) {
+      const hv = $('#v') // pasada la fiesta, el inicio regresa a los delfines
+      if (hv && hv.dataset.afterSrc) { hv.poster = hv.dataset.afterPoster; hv.src = hv.dataset.afterSrc; hv.play().catch(() => {}) }
       document.querySelectorAll('[data-nye]').forEach((el) => { el.hidden = true; if (el.tagName === 'MAIN') el.removeAttribute('data-view') })
       if (location.hash === '#new-year') location.hash = '#home'
       return
@@ -359,6 +361,13 @@
       if (e.target.closest('[data-nye-scroll]')) { e.preventDefault(); $('#nye-info')?.scrollIntoView({ behavior: 'smooth' }) }
       if (e.target.closest('[data-nye-buy]')) { e.preventDefault(); track('click', 'cta-gala'); if (location.hash !== '#new-year') { location.hash = '#new-year'; setTimeout(toForm, 250) } else toForm() }
     })
+
+    // Entrada suave de las tarjetas de la gala al hacer scroll.
+    const rv = document.querySelectorAll('.nye-head, .nye-prog > .g, .nye-split > .g')
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: 0.12 })
+      rv.forEach((el, i) => { el.classList.add('ww-rv'); el.style.transitionDelay = (i % 3) * 0.12 + 's'; io.observe(el) })
+    }
 
     // Boletos en la misma sección: cantidades, total y solicitud al equipo.
     const buy = $('#nye-buy')
@@ -386,7 +395,7 @@
 
     // Fuegos artificiales en canvas: dorado y champagne. Solo corren cuando se ven.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    const COLORS = ['255,226,160', '246,214,140', '255,246,225', '207,174,107', '255,200,120', '230,240,255']
+    const COLORS = ['255,226,160', '246,214,140', '255,246,225', '127,224,176', '200,255,228', '255,179,209']
     document.querySelectorAll('canvas.nye-fw').forEach((cv) => {
       const ctx = cv.getContext('2d'); if (!ctx) return
       let W = 0, H = 0, dpr = 1, parts = [], rockets = [], raf = 0, on = false, last = 0, next = 0
