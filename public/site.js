@@ -203,8 +203,9 @@
   function goBook(ctx) {
     const url = bookUrl(ctx)
     track('click', 'reservar' + (ctx.room ? '-' + ctx.room : '') + (rateFor(ctx.itemName) ? '-paquete' : ''))
-    const w = window.open(url, '_blank', 'noopener')
-    if (!w) location.href = url
+    // Con 'noopener' window.open siempre regresa null; se abre normal y se corta opener a mano.
+    const w = window.open(url, '_blank')
+    if (w) { try { w.opener = null } catch {} } else location.href = url
   }
   // Links reales (clic medio, sin JS): el clic normal lo maneja goBook para saber el cuarto actual.
   $$('[data-req="reserva"]').forEach((a) => { if (a.tagName === 'A' && a.dataset.roomFrom !== 'hash' && a.dataset.itemFrom !== 'rail') { a.href = bookUrl({ itemName: a.dataset.itemName }); a.target = '_blank'; a.rel = 'noopener' } })
