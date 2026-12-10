@@ -975,9 +975,8 @@ $('#wed-faq').innerHTML=FAQ.map(([q,a])=>`<details class="faq g"><summary>${q}</
 
 const planHTML=PLAN.map(([t,i,d,k,s,h])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>${d}</p>${k?`<div class="k">${k}<small>${s}</small></div>`:''}<a class="lnk" href="${h}">Learn more</a></div></div>`).join('');
 $('#plan-home').innerHTML=planHTML;
-const VR=[['Junior Suite, One King','rm-junior-king-0.jpg','tFz2eAMBHF5'],['Gaviotas Suite, One King','rm-gaviotas-0.jpg','vZazqZQiMzw'],['Two-Room Penthouse','rm-two-story-0.jpg','cfodFdSMLwo'],['Junior Suite, Two Queen Beds','rm-junior-queen-0.jpg','pkBvnrToXPP'],['Las Rocas Suite, One King','rooms-hero.jpg','1siAzcBdSaU']];
-$('#vr').innerHTML=VR.map(([t,i,m])=>`<div class="gc g"><div class="im vr-frame" style="background-image:url(${i})"><button class="vr-play" type="button" data-m="${m}" aria-label="Start 360° tour: ${t}">▶ 360°</button></div><div class="tx"><h3>${t}</h3><p>Walk through it in 360°</p><a class="lnk" href="https://my.matterport.com/show/?m=${m}" target="_blank" rel="noopener">Open full screen</a></div></div>`).join('');
-$$('#vr .vr-play').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src='https://my.matterport.com/show/?m='+b.dataset.m+'&play=1';f.allow='fullscreen; xr-spatial-tracking';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.parentElement.replaceChildren(f)});
+/* Los recorridos Matterport del sitio actual (m=tFz2eAMBHF5, vZazqZQiMzw, cfodFdSMLwo, pkBvnrToXPP, 1siAzcBdSaU) dicen "modelo no disponible": se activan cuando el hotel reactive su cuenta. */
+$('#vr').innerHTML=[['Oceanfront rooms','r1.jpg'],['Infinity pool','h-pool.jpg'],['Gardens & ballroom','w-garden.jpg']].map(([t,i])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>360° view</p><a class="lnk" href="#vr-tours">Start tour</a></div></div>`).join('');
 
 
 
