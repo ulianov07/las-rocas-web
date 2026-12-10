@@ -182,6 +182,33 @@
     })
   }
 
+  /* ---------- reservar: cuartos y paquetes van al motor de reservas del hotel (SiteMinder) ---------- */
+  const BOOK = 'https://direct-book.com/properties/lasrocasresortdirect'
+  const ROOM_TYPE = { king: 71654, double: 125831, gaviotas: 71655, 'junior-king': 71656, 'junior-queen': 127307, 'garden-king': 71657, 'garden-two-king': 127420, 'two-story': 72575 }
+  const RATE_PLAN = { 'Solo Oceanfront Reset': 365127, 'Baja Romance Getaway': 4516, 'Love at Las Rocas': 4519, 'Oceanfront Spa Escape': 365198 }
+  const rateFor = (name) => {
+    if (!name) return null
+    const n = name.trim().toLowerCase()
+    for (const [en, id] of Object.entries(RATE_PLAN)) if (en.toLowerCase() === n || (ES[en] || '').toLowerCase() === n) return id
+    return null
+  }
+  function bookUrl(ctx = {}) {
+    const q = new URLSearchParams({ locale: LANG })
+    const room = ROOM_TYPE[ctx.room], rate = rateFor(ctx.itemName)
+    if (room) q.set('room_type', room)
+    if (rate) q.set('ratePlanId', rate)
+    q.set('referrer', 'lasrocas-web')
+    return BOOK + '?' + q.toString()
+  }
+  function goBook(ctx) {
+    const url = bookUrl(ctx)
+    track('click', 'reservar' + (ctx.room ? '-' + ctx.room : '') + (rateFor(ctx.itemName) ? '-paquete' : ''))
+    const w = window.open(url, '_blank', 'noopener')
+    if (!w) location.href = url
+  }
+  // Links reales (clic medio, sin JS): el clic normal lo maneja goBook para saber el cuarto actual.
+  $$('[data-req="reserva"]').forEach((a) => { if (a.tagName === 'A' && a.dataset.roomFrom !== 'hash' && a.dataset.itemFrom !== 'rail') { a.href = bookUrl({ itemName: a.dataset.itemName }); a.target = '_blank'; a.rel = 'noopener' } })
+
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-req]'); if (!a) return
     e.preventDefault()
@@ -191,6 +218,7 @@
     if (a.dataset.item) ctx.item = a.dataset.item
     if (a.dataset.itemFrom === 'rail') ctx.itemName = a.closest('.feat')?.querySelector('h3')?.textContent?.trim() || ''
     if (kind === 'mesa') ctx.venue = $('#dine-stage [role=tab][aria-selected=true]')?.dataset.k
+    if (kind === 'reserva') return goBook(ctx)
     track('click', 'cta-' + kind)
     openRequest(kind, ctx)
   })
@@ -213,7 +241,7 @@
         if (meta.childNodes.length) card.append(meta)
         if (kind) {
           const b = el('button', 'btn solid', T(cta)); b.type = 'button'
-          b.addEventListener('click', () => { track('click', 'cta-' + kind); openRequest(kind, { item: it.key, itemName: it.title }) })
+          b.addEventListener('click', () => { if (kind === 'reserva') return goBook({ itemName: it.title }); track('click', 'cta-' + kind); openRequest(kind, { item: it.key, itemName: it.title }) })
           card.append(b)
         }
         grid.append(card)

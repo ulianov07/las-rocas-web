@@ -159,6 +159,9 @@ nav.top{position:fixed;z-index:30;top:calc(16px + env(safe-area-inset-top,0px));
 .ctrl{display:flex;justify-content:center;gap:10px;margin-top:38px}
 
 /* GRID CARDS (spa, venues, dining, plan) */
+.spa-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.spa-photos>div{aspect-ratio:4/3;border-radius:18px;background:center/cover}
+.vr-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vr-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(10,20,36,.55);color:#fff;font:600 15px var(--sans);cursor:pointer;backdrop-filter:blur(6px)}
+@media(max-width:700px){.spa-photos{grid-template-columns:1fr 1fr}.spa-photos>div:last-child{display:none}}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;width:100%;text-align:left}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px;width:100%;text-align:left}
 .gc{border-radius:26px;padding:10px;min-width:0;display:flex;flex-direction:column}
@@ -605,7 +608,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
    <p class="lede">A full-service spa with views of the Pacific. Signature treatments that support your mental, physical and spiritual wellbeing.</p>
    <div class="svc">
     <a class="g" href="#spa-massages"><b>Massages</b><span>From $45 · 8 rituals</span></a><a class="g" href="#spa-facials"><b>Facials</b><span>From $45 · 4 treatments</span></a><a class="g" href="#spa-pedicure-manicure"><b>Pedicure &amp; Manicure</b><span>From $30</span></a>
-    <a class="g" href="#spa-treatments"><b>Treatments</b><span>Exfoliation and body wrap</span></a><a class="g" href="#spa"><b>Sauna &amp; Steam</b><span>Included in spa packages</span></a><a class="g" href="#spa-specials"><b>Specials</b><span>Fall Escape · $165 USD</span></a>
+    <a class="g" href="#spa-treatments"><b>Treatments</b><span>Exfoliation and body wrap</span></a><a class="g" href="#spa"><b>Sauna &amp; Steam</b><span>Included in spa packages</span></a><a class="g" href="#spa-specials"><b>Specials</b><span>Oceanfront Spa Escape</span></a>
    </div>
    <div class="acts"><a class="btn solid" href="#spa">View the spa menu</a></div>
   </div>
@@ -632,7 +635,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 
 <!-- ============ ROOMS ============ -->
 <main data-view="rooms" hidden>
- <section class="phead"><div class="photo-bg" style="background-image:url(room-suite.jpg)"></div><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Rooms &amp; Suites</div><h2>Rooms &amp; <em>Suites</em></h2><p class="lede">Every room and suite faces the ocean, with a private terrace or balcony. Check-in 3 pm, check-out 12 pm.</p></div></section>
+ <section class="phead"><div class="photo-bg" style="background-image:url(rooms-hero.jpg)"></div><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / Rooms &amp; Suites</div><h2>Rooms &amp; <em>Suites</em></h2><p class="lede">Every room and suite faces the ocean, with a private terrace or balcony. Check-in 3 pm, check-out 12 pm.</p></div></section>
  <section class="rooms sec" style="padding-top:40px">
   <div class="rb sharp"></div><div class="rb soft"></div>
   <div class="wrap center"><div class="filter" role="group" aria-label="Filter rooms" data-for="rg-full"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="couple">Couples</button><button aria-pressed="false" data-f="family">Families</button><button aria-pressed="false" data-f="suite">Suites with fireplace</button></div></div>
@@ -858,7 +861,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 </main>
 <main data-view="about" hidden>
  <section class="phead"><div class="photo-bg" style="background-image:url(h-sunset.jpg)"></div><div class="wrap"><div class="crumbs"><a href="#home">Home</a> / About us</div><h2>About <em>Las Rocas</em></h2><p class="lede">An oceanfront retreat in Rosarito for couples, families and anyone looking for quiet by the sea.</p></div></section>
- <section class="sec" style="padding-top:20px"><div class="wrap"><div class="grid3" style="margin-top:0">
+ <section class="sec" style="padding-top:20px"><div class="wrap"><div class="spa-photos" style="margin:0 0 24px"><div class="g" style="background-image:url(about-pool.jpg)"></div><div class="g" style="background-image:url(room-canopy.jpg)"></div><div class="g" style="background-image:url(h-sunset.jpg)"></div></div><div class="grid3" style="margin-top:0">
   <div class="gc g"><div class="tx"><div class="k">100%</div><h3>Ocean views</h3><p>Every room and suite looks out to the Pacific from a private balcony.</p></div></div>
   <div class="gc g"><div class="tx"><div class="k">7,500 ft²</div><h3>Meeting space</h3><p>Plus 11,000 ft² of gardens for weddings, retreats and events.</p></div></div>
   <div class="gc g"><div class="tx"><div class="k">40 min</div><h3>From San Diego</h3><p>15 minutes south of Tijuana, near K38, Puerto Nuevo and the Valle de Guadalupe.</p></div></div>
@@ -972,7 +975,9 @@ $('#wed-faq').innerHTML=FAQ.map(([q,a])=>`<details class="faq g"><summary>${q}</
 
 const planHTML=PLAN.map(([t,i,d,k,s,h])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>${d}</p>${k?`<div class="k">${k}<small>${s}</small></div>`:''}<a class="lnk" href="${h}">Learn more</a></div></div>`).join('');
 $('#plan-home').innerHTML=planHTML;
-$('#vr').innerHTML=[['Oceanfront rooms','r1.jpg'],['Infinity pool','h-pool.jpg'],['Gardens & ballroom','w-garden.jpg']].map(([t,i])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>360° view</p><a class="lnk" href="#vr-tours">Start tour</a></div></div>`).join('');
+const VR=[['Junior Suite, One King','rm-junior-king-0.jpg','tFz2eAMBHF5'],['Gaviotas Suite, One King','rm-gaviotas-0.jpg','vZazqZQiMzw'],['Two-Room Penthouse','rm-two-story-0.jpg','cfodFdSMLwo'],['Junior Suite, Two Queen Beds','rm-junior-queen-0.jpg','pkBvnrToXPP'],['Las Rocas Suite, One King','rooms-hero.jpg','1siAzcBdSaU']];
+$('#vr').innerHTML=VR.map(([t,i,m])=>`<div class="gc g"><div class="im vr-frame" style="background-image:url(${i})"><button class="vr-play" type="button" data-m="${m}" aria-label="Start 360° tour: ${t}">▶ 360°</button></div><div class="tx"><h3>${t}</h3><p>Walk through it in 360°</p><a class="lnk" href="https://my.matterport.com/show/?m=${m}" target="_blank" rel="noopener">Open full screen</a></div></div>`).join('');
+$$('#vr .vr-play').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src='https://my.matterport.com/show/?m='+b.dataset.m+'&play=1';f.allow='fullscreen; xr-spatial-tracking';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.parentElement.replaceChildren(f)});
 
 
 
@@ -981,11 +986,8 @@ const SPAI={'Massages':'spa2.jpg','Facials':'spa4.jpg','Pedicure & Manicure':'sp
 const SPATABS=[['overview','Holistic Spa'],['specials','Specials & Promotions'],['massages','Massages'],['facials','Facials'],['pedicure-manicure','Pedicure & Manicure'],['treatments','Treatments']];
 const menuCard=(c,it)=>`<div class="menu-card g"><h3>${c}</h3>${it.map(([n,p,d])=>`<div class="mi"><b>${n}</b><span class="pr">${p}</span>${d?`<p>${d}</p>`:''}</div>`).join('')}<div class="acts" style="justify-content:flex-start;margin:20px 0 6px"><a class="btn solid" href="#contact" data-req="spa" data-item-name="${c}">Book a treatment</a></div></div>`;
 function spaPane(k){const pane=$('#spa-pane');
- if(k==='overview'){pane.innerHTML=`<div class="center"><div class="kick">Welcome to Las Rocas Spa</div><h2>Choose your <em>ritual</em></h2></div><div class="ov-grid">${[['specials','Specials','spa-fall.jpg'],['massages','Massages','spa2.jpg'],['facials','Facials','spa4.jpg'],['pedicure-manicure','Pedicure & Manicure','spa-pedi.jpg'],['treatments','Treatments','spa-treat.jpg']].map(([h,n,i])=>`<a class="g" href="#spa-${h}"><div style="background-image:url(${i})"></div><b>${n}</b></a>`).join('')}</div>`;return}
- if(k==='specials'){pane.innerHTML=`<div class="promo"><div class="flyer g"><img src="spa-fall.jpg" alt="Fall Escape spa promotion"></div><div class="menu-card g"><div class="kick">Fall Escape</div><h3>Massages, Margaritas, and Pool</h3><p class="lede" style="margin-top:6px;font-size:15.5px">Relax, recharge and enjoy a peaceful wellness experience surrounded by the oceanfront atmosphere of Las Rocas Resort &amp; Spa.</p><div class="price" style="margin-top:18px">$165 <small style="font-size:18px;color:var(--muted);font-family:var(--sans)">USD per person · taxes included</small></div>
- <div class="opts"><div class="opt"><small>Option 1</small><b>Relaxation &amp; Renewal</b><ul class="list"><li>30 min scalp massage</li><li>30 min dry massage</li><li>30 min body wrap</li><li>30 min hydrating facial</li></ul></div><div class="opt"><small>Option 2</small><b>Exfoliation &amp; Radiance</b><ul class="list"><li>30 min scalp massage</li><li>30 min body exfoliation</li><li>30 min body wrap</li><li>30 min hydrating facial</li></ul></div></div>
- <ul class="list" style="margin-top:16px"><li>Includes 1 margarita and 1 pool access wristband per person</li><li>Valid October 1–31, 2026, every day with advance reservation</li><li>Subject to availability. Not valid for children. Cannot be combined with other promotions. Restrictions apply.</li></ul>
- <div class="line" style="margin-top:12px"><span>Book now</span><b>+52 661 146 1172</b></div></div></div>`;return}
+ if(k==='overview'){pane.innerHTML=`<div class="center"><div class="kick">Welcome to Las Rocas Spa</div><h2>Choose your <em>ritual</em></h2></div><div class="ov-grid">${[['specials','Specials','spa-relax.jpg'],['massages','Massages','spa2.jpg'],['facials','Facials','spa4.jpg'],['pedicure-manicure','Pedicure & Manicure','spa-pedi.jpg'],['treatments','Treatments','spa-treat.jpg']].map(([h,n,i])=>`<a class="g" href="#spa-${h}"><div style="background-image:url(${i})"></div><b>${n}</b></a>`).join('')}</div><div class="spa-photos"><div class="g" style="background-image:url(spa-stones.jpg)"></div><div class="g" style="background-image:url(jacuzzi-couple.jpg)"></div><div class="g" style="background-image:url(spa-friends.jpg)"></div></div>`;return}
+ if(k==='specials'){pane.innerHTML=`<div class="promo"><div class="flyer g"><img src="pk4.jpg" alt="Oceanfront Spa Escape"></div><div class="menu-card g"><div class="kick">Spa package</div><h3>Oceanfront Spa Escape</h3><p class="lede" style="margin-top:6px;font-size:15.5px">Make wellness the reason for your getaway: one oceanfront night for two with massages, facials, sauna and steam.</p><ul class="list" style="margin-top:16px"><li>Oceanfront room and American breakfast</li><li>Two 30-min Swedish massages</li><li>Two 30-min facials</li><li>Sauna and steam room</li></ul><div class="acts" style="justify-content:flex-start;margin:20px 0 6px"><a class="btn solid" href="#packages" data-req="reserva" data-item-name="Oceanfront Spa Escape">Book this package</a></div><div class="line" style="margin-top:12px"><span>Spa treatments only</span><b>+52 661 146 1172</b></div></div></div>`;return}
  const name={massages:'Massages',facials:'Facials','pedicure-manicure':'Pedicure & Manicure',treatments:'Treatments'}[k];const it=SPA.find(s=>s[0]===name)[1];
  pane.innerHTML=`<div class="spa-pane"><div class="pic g"><div style="background-image:url(${SPAI[name]})"></div></div>${menuCard(name,it)}</div>`}
 $('#spa-tabs').innerHTML=SPATABS.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="false">${n}</button>`).join('');
@@ -995,7 +997,7 @@ function setSpa(k){$$('#spa-tabs button').forEach(b=>b.setAttribute('aria-select
 /* DINING RING */
 const DV={
  meson:['El Mesón','Restaurant','Our colorful second-floor dining room with an ocean view and a warm atmosphere, also the setting for private dinners for up to 100 guests.',['dm1.jpg','dm2.jpg','dm4.jpg','dm5.jpg','dm3.jpg']],
- palapa:['La Palapa','Restaurant & bar','Under the thatched palapa at the edge of the cliff, with the Pacific a few steps away. Cold drinks, Baja flavors and the best sunset seat at the resort.',['dp1.jpg','dp2.jpg','dp3.jpg','dp4.jpg','dp5.jpg']],
+ palapa:['La Palapa','Restaurant & bar','Under the thatched palapa at the edge of the cliff, with the Pacific a few steps away. Cold drinks, Baja flavors and the best sunset seat at the resort.',['dp1.jpg','dp2.jpg','dp6.jpg','dp3.jpg','dp4.jpg','dp5.jpg']],
  cafe:['Café del Mar','Breakfast & coffee','Start the day with breakfast by the sea, complimentary with every direct booking.',['dc1.jpg','dc2.jpg','dc3.jpg','dc4.jpg']],
  ole:['Bar Olé','Bar','The poolside bar with a fire table, ocean views, cocktails, craft beer and a billiards room.',['do1.jpg','do2.jpg','do4.jpg','do5.jpg','do3.jpg']]};
 const DK=Object.keys(DV);
