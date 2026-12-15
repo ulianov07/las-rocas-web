@@ -60,6 +60,8 @@ nav.top{position:fixed;z-index:30;top:calc(16px + env(safe-area-inset-top,0px));
 .brand{display:flex;flex-direction:column;line-height:1;margin-right:auto;text-decoration:none}
 .brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.22em}
 .brand span{font-size:8.5px;letter-spacing:.5em;color:var(--gold);margin-top:3px}
+.brand-logo{display:block;height:48px;width:auto;background:#fff;border-radius:14px;padding:3px 8px;margin-left:-14px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+@media (max-width:600px){.brand-logo{height:40px}}
 .links{display:flex;align-items:center}
 .links>a,.more>summary{font-size:13px;padding:10px 12px;border-radius:999px;text-decoration:none;opacity:.88;white-space:nowrap;cursor:pointer;list-style:none}
 .links>a:hover,.more>summary:hover{background:rgba(255,255,255,.1);opacity:1}
@@ -532,7 +534,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 </style>
 
 <nav class="top g" aria-label="Main">
- <a class="brand" href="#home"><b>LAS ROCAS</b><span>RESORT &amp; SPA</span></a>
+ <a class="brand" href="#home" aria-label="Las Rocas Resort &amp; Spa"><img class="brand-logo" src="logo-lasrocas.png" alt="Las Rocas Resort &amp; Spa" width="200" height="110"></a>
  <div class="links" id="links">
   <a href="#home" data-n="home">Home</a><a href="#new-year" data-n="new-year" class="nye" data-nye>New Year’s Eve</a><a href="#rooms" data-n="rooms">Rooms &amp; Suites</a><a href="#packages" data-n="packages">Packages &amp; Promotions</a><a href="#spa" data-n="spa">Holistic Spa</a><a href="#weddings" data-n="weddings">Weddings</a><a href="#dining" data-n="dining">Restaurant &amp; Bars</a><a href="#contact" data-n="contact">Contact Us</a>
   <details class="more"><summary>More</summary><div class="menu g"><a href="#attractions">What to do in Rosarito</a><a href="#vr-tours">VR Tours</a><a href="#insurance">Insurance</a><a href="#know-before-you-go">Know before you go</a><a href="#about">About us</a></div></details>
