@@ -563,6 +563,7 @@ nav.top .lang button[aria-pressed=true],nav.top .lang .on{color:#f39200}
 .foot-logo{background:#fff}
 .ck{background:rgba(255,255,255,.96)!important;color:var(--navy)!important;border-color:rgba(31,22,112,.12)!important}.ck a{color:#00639a!important}.ck button.n{color:var(--navy)!important;border-color:rgba(31,22,112,.35)!important}.ck button.y{color:var(--navy)!important}
 .name p{text-shadow:0 2px 14px rgba(0,40,90,.8);font-weight:400}
+.hero video::-webkit-media-controls-start-playback-button,.hero video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
 </style>
 
 <nav class="top g" aria-label="Main">
@@ -1097,6 +1098,11 @@ addEventListener('resize',()=>{if(location.hash.startsWith('#room-'))mrGo(mrCur,
 const hero=$('#hero'),v=$('#v');let last=0,shown=false;const show=()=>{if(!shown){shown=true;hero.classList.add('shown')}};
 v.addEventListener('timeupdate',()=>{if(v.currentTime<last-1)show();last=v.currentTime});v.addEventListener('error',show);
 const pl=v.play();if(pl)pl.catch(show);setTimeout(show,rm?0:1500);
+/* iPhone (sobre todo con ahorro de batería) puede bloquear el autoplay: se reintenta al primer toque o deslizamiento y cuando la portada vuelve a verse */
+const kick=()=>{if(v.paused&&!document.querySelector('main[data-view="home"][hidden]'))v.play().catch(()=>{})};
+['touchstart','pointerdown','scroll','keydown'].forEach(ev=>addEventListener(ev,kick,{passive:true}));
+document.addEventListener('visibilitychange',kick);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)kick()}),{threshold:.1}).observe(v);
 hero.addEventListener('pointermove',e=>{if(rm)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;v.style.transform=`translate(${-x*20}px,${-y*12}px)`});
 
 /* RAILS */
