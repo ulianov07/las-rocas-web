@@ -204,6 +204,9 @@
     const url = bookUrl(ctx)
     track('click', 'reservar' + (ctx.room ? '-' + ctx.room : '') + (rateFor(ctx.itemName) ? '-paquete' : ''))
     // Con 'noopener' window.open siempre regresa null; se abre normal y se corta opener a mano.
+    // En celular, una pestaña nueva se siente como "otra paginita" y se pierde el regreso:
+    // ahí se abre en la misma pestaña y el botón Atrás regresa al sitio.
+    if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) { location.href = url; return }
     const w = window.open(url, '_blank')
     if (w) { try { w.opener = null } catch {} } else location.href = url
   }

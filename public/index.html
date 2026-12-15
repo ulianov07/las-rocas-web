@@ -531,13 +531,20 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 @media(max-width:900px){.nye-prog,.nye-split{grid-template-columns:1fr}}
 @media(max-width:560px){.nye-count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}.nye-count div{min-width:0;padding:12px 4px 10px;border-radius:14px}.nye-count b{font-size:28px}.nye-count span{font-size:9px;letter-spacing:.14em}.nye-date{letter-spacing:.24em}.nye-split>.g{padding:26px 22px}.nye-buy .f2{grid-template-columns:1fr}.nye-head{padding:34px 16px 28px}.nye-hero .kick{font-size:11px;letter-spacing:.22em}.nye-price b{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.links>a.nye,.links>a.nye::before,.links>a.nye::after,.nye-year,.nye-title,.nye-scroll i,.btn.nye-btn{animation:none}}
+/* Recorrido 360° desactivado hasta que el hotel reactive sus recorridos */
+.btn-off{background:rgba(160,160,160,.18)!important;border-color:rgba(160,160,160,.4)!important;color:rgba(200,200,200,.75)!important;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}
+.btn-off small,.soon small{font-size:9.5px;letter-spacing:.12em;opacity:.8;margin-left:4px}
+.soon{padding:11px 14px;border-radius:10px;font-size:13.5px;color:rgba(200,200,200,.55);cursor:not-allowed}
+.lnk-off{color:rgba(190,190,190,.6)!important;cursor:not-allowed;pointer-events:none;text-decoration:none!important}
+.brand-logo{transition:transform .3s}.brand:hover .brand-logo{transform:scale(1.03)}
+.foot-logo{display:block;height:64px;width:auto;background:#fff;border-radius:16px;padding:6px 12px;margin:0 auto 18px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 </style>
 
 <nav class="top g" aria-label="Main">
  <a class="brand" href="#home" aria-label="Las Rocas Resort &amp; Spa"><img class="brand-logo" src="logo-lasrocas.png" alt="Las Rocas Resort &amp; Spa" width="200" height="110"></a>
  <div class="links" id="links">
   <a href="#home" data-n="home">Home</a><a href="#new-year" data-n="new-year" class="nye" data-nye>New Year’s Eve</a><a href="#rooms" data-n="rooms">Rooms &amp; Suites</a><a href="#packages" data-n="packages">Packages &amp; Promotions</a><a href="#spa" data-n="spa">Holistic Spa</a><a href="#weddings" data-n="weddings">Weddings</a><a href="#dining" data-n="dining">Restaurant &amp; Bars</a><a href="#contact" data-n="contact">Contact Us</a>
-  <details class="more"><summary>More</summary><div class="menu g"><a href="#attractions">What to do in Rosarito</a><a href="#vr-tours">VR Tours</a><a href="#insurance">Insurance</a><a href="#know-before-you-go">Know before you go</a><a href="#about">About us</a></div></details>
+  <details class="more"><summary>More</summary><div class="menu g"><a href="#attractions">What to do in Rosarito</a><span class="soon" aria-disabled="true">VR Tours <small>Coming soon</small></span><a href="#insurance">Insurance</a><a href="#know-before-you-go">Know before you go</a><a href="#about">About us</a></div></details>
   <span class="lang" role="group" aria-label="Change language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">·</i><button type="button" data-lang="es">ES</button></span>
  </div>
  <a class="book" href="#rooms" data-req="reserva">Book Now</a>
@@ -671,7 +678,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
      <div class="best" id="rd-best"></div>
      <div id="rd-desc"></div>
      <ul class="amen-list" id="rd-amen"></ul>
-     <div class="acts" style="justify-content:flex-start;margin-top:24px"><a class="btn solid" href="#rooms" data-req="reserva" data-room-from="hash">Book this room</a><a class="btn" href="#vr-tours">360° VR tour</a></div>
+     <div class="acts" style="justify-content:flex-start;margin-top:24px"><a class="btn solid" href="#rooms" data-req="reserva" data-room-from="hash">Book this room</a><span class="btn btn-off" aria-disabled="true" title="Coming soon">360° VR tour <small>Coming soon</small></span></div>
     </div>
    </div>
    <div class="mrooms">
@@ -922,6 +929,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
    </form>
   </div>
   <div class="award g"><div class="seal">8.1</div><div><b>Booking.com Traveller Review Awards 2025</b><span>Awarded to Las Rocas Resort &amp; Spa, rated 8.1 out of 10.</span></div></div>
+  <img class="foot-logo" src="logo-lasrocas.png" alt="Las Rocas Resort &amp; Spa" width="200" height="110" loading="lazy">
   <footer><span>© Las Rocas Resort &amp; Spa. All rights reserved.</span><span><button type="button" class="lgf" data-lang="en">English</button> · <button type="button" class="lgf" data-lang="es">Español</button><a href="https://www.instagram.com/lasrocashotel/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/lasrocas" target="_blank" rel="noopener">Facebook</a></span></footer>
   <p style="font-size:12px;color:var(--faint);margin-top:8px"><a href="#privacy" style="color:inherit">Privacy &amp; cookies</a> · Site by CyberLink AI Agents</p>
  </div>
@@ -985,10 +993,10 @@ $('#wed-pk').innerHTML=WPK.map(([n,m,l])=>`<div class="gc g"><div class="tx"><h3
 $('#wed-ven').innerHTML=VEN.map(([n,i,d,c])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${n}</h3><p>${d}</p><div class="cap">${c.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div></div></div>`).join('');
 $('#wed-faq').innerHTML=FAQ.map(([q,a])=>`<details class="faq g"><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const planHTML=PLAN.map(([t,i,d,k,s,h])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>${d}</p>${k?`<div class="k">${k}<small>${s}</small></div>`:''}<a class="lnk" href="${h}">Learn more</a></div></div>`).join('');
+const planHTML=PLAN.map(([t,i,d,k,s,h])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>${d}</p>${k?`<div class="k">${k}<small>${s}</small></div>`:''}${h==='#vr-tours'?'<span class="lnk lnk-off" aria-disabled="true">Coming soon</span>':`<a class="lnk" href="${h}">Learn more</a>`}</div></div>`).join('');
 $('#plan-home').innerHTML=planHTML;
 /* Los recorridos Matterport del sitio actual (m=tFz2eAMBHF5, vZazqZQiMzw, cfodFdSMLwo, pkBvnrToXPP, 1siAzcBdSaU) dicen "modelo no disponible": se activan cuando el hotel reactive su cuenta. */
-$('#vr').innerHTML=[['Oceanfront rooms','r1.jpg'],['Infinity pool','h-pool.jpg'],['Gardens & ballroom','w-garden.jpg']].map(([t,i])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>360° view</p><a class="lnk" href="#vr-tours">Start tour</a></div></div>`).join('');
+$('#vr').innerHTML=[['Oceanfront rooms','r1.jpg'],['Infinity pool','h-pool.jpg'],['Gardens & ballroom','w-garden.jpg']].map(([t,i])=>`<div class="gc g"><div class="im" style="background-image:url(${i})"></div><div class="tx"><h3>${t}</h3><p>360° view</p><span class="lnk lnk-off" aria-disabled="true">Coming soon</span></div></div>`).join('');
 
 
 
