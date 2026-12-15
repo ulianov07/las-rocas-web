@@ -554,7 +554,7 @@ a.room:hover{transform:translateY(-6px);box-shadow:inset 0 1px 0 rgba(255,255,25
 <!-- ============ HOME ============ -->
 <main data-view="home">
  <header class="hero" id="hero">
-  <video id="v" src="delfines.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <video id="v" src="hero-noche.mp4" poster="hero-noche.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="wx g"><svg viewBox="0 0 24 24" fill="none" stroke="#cfae6b" stroke-width="1.2" width="34" height="34"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="t" id="wx-t">--°C</span><small id="wx-s">Rosarito, K38<br>&nbsp;</small></div>
   <div class="name"><h1>Las Rocas</h1><div class="rule"></div><p>Resort &amp; Spa · Rosarito</p></div>
  </header>
@@ -1072,7 +1072,7 @@ addEventListener('resize',()=>{if(location.hash.startsWith('#room-'))mrGo(mrCur,
 (()=>{const h=document.querySelector('.name h1'),t=h.textContent.trim(),n=t.length,c=(n-1)/2;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((ch,i)=>ch===' '?'<span class="sp" aria-hidden="true"></span>':`<span class="ch" aria-hidden="true" style="--i:${Math.round(Math.abs(i-c))};--d:${(i-c).toFixed(1)}">${ch}</span>`).join('')})();
 const hero=$('#hero'),v=$('#v');let last=0,shown=false;const show=()=>{if(!shown){shown=true;hero.classList.add('shown')}};
 v.addEventListener('timeupdate',()=>{if(v.currentTime<last-1)show();last=v.currentTime});v.addEventListener('error',show);
-const pl=v.play();if(pl)pl.catch(show);setTimeout(show,rm?0:10400);
+const pl=v.play();if(pl)pl.catch(show);setTimeout(show,rm?0:1500);
 hero.addEventListener('pointermove',e=>{if(rm)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;v.style.transform=`translate(${-x*20}px,${-y*12}px)`});
 
 /* RAILS */
