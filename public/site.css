@@ -15,7 +15,7 @@
 .rqm.on{opacity:1}
 .rqm,.rqm .box{box-sizing:border-box}
 .rqm{grid-template-columns:minmax(0,1fr);justify-items:center}
-.rqm .box{width:min(640px,100%);min-width:0;max-height:100%;overflow:auto;border-radius:28px;padding:30px;background:linear-gradient(180deg,rgba(20,32,54,.94),rgba(10,18,32,.96));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rqm .box{width:min(640px,100%);min-width:0;max-height:100%;overflow:auto;border-radius:28px;padding:30px;background:linear-gradient(180deg,rgba(12,84,140,.96),rgba(9,64,112,.97));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(16px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .rqm.on .box{transform:none}
 .rqm .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .rqm .kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
