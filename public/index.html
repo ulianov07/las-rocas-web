@@ -628,13 +628,28 @@ html[data-theme=dia] .contact .cbox,html[data-theme=dia] .contact .award{backgro
 html[data-theme=dia] .dine2 .dine-shade{background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(8,40,80,.35),transparent 75%),linear-gradient(180deg,rgba(8,40,80,.3),rgba(8,40,80,.15) 40%,rgba(8,40,80,.2) 75%,var(--ink) 100%)}
 html[data-theme=dia] main[data-view=spa]::before{filter:blur(6px) saturate(110%) brightness(.9);opacity:1}
 html[data-theme=dia] main[data-view=spa] .menu-card,html[data-theme=dia] main[data-view=spa] .gc,html[data-theme=dia] main[data-view=spa] .ov-grid a,html[data-theme=dia] .ins .gc,html[data-theme=dia] .ins .insc{background:rgba(8,40,80,.34)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) :is(h3,.lede,p,.where,.crumbs,.num,b,span){text-shadow:0 1px 14px rgba(0,25,60,.55)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) :is(.lede,.where,.crumbs,.feat h3){text-shadow:0 1px 12px rgba(0,25,60,.5)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2{text-shadow:0 4px 34px rgba(0,25,60,.6)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2 em{color:#9fe0ff}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .kick{color:var(--sun);text-shadow:0 1px 10px rgba(0,25,60,.6)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid){border-color:rgba(255,255,255,.65)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid):hover{background:rgba(255,255,255,.16)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,25,60,.25)}
+/* DÍA · sin niebla y más fluido: tarjetas sólidas en vez de cristal esmerilado (el desenfoque de fondo era lo que se veía lechoso y lo que trababa el scroll) */
+html[data-theme=dia] {--muted:rgba(28,35,84,.84);--faint:rgba(28,35,84,.64)}
+html[data-theme=dia] .g{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border-color:rgba(28,35,84,.08)}
+html[data-theme=dia] nav.top{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html[data-theme=dia] .links.open,html[data-theme=dia] .more .menu{background:#fff}
+html[data-theme=dia] .wx{background:rgba(255,255,255,.82)}
+html[data-theme=dia] .rooms .g{background:var(--glass);border-color:var(--edge);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g{background:rgba(8,40,80,.46);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,25,60,.25)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g .g{background:rgba(255,255,255,.08)}
+html[data-theme=dia] :is(.nye-teaser,main[data-view=new-year]) .g{background:rgba(6,30,23,.55);border-color:rgba(127,224,176,.28)}
+html[data-theme=dia] :is(.nye-teaser,main[data-view=new-year]) .g .g{background:rgba(127,224,176,.06)}
+html[data-theme=dia] .rd .bgx{opacity:1;filter:blur(16px) brightness(.97) saturate(110%)}
+html[data-theme=dia] .rd::after{background:linear-gradient(180deg,rgba(247,243,234,.2),rgba(247,243,234,0) 40%,var(--ink) 100%)}
+html[data-theme=dia] .mc{background:#fff}
+
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .circle{border-color:rgba(255,255,255,.6)}
 html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo *,html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo{text-shadow:none}
 html[data-theme=dia] .tabs-bar button[aria-selected=true]{background:#fff;color:var(--indigo)}
@@ -648,6 +663,7 @@ html[data-theme=dia] .tabs-bar button[aria-selected=true]{background:#fff;color:
 .nye-go .nye-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.55;color:var(--muted)}
 .nye-go .nye-steps b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(127,224,176,.5);color:#e9fff4;font:400 13px var(--sans)}
 .nye-go .nye-lock{font-size:13px;color:var(--faint);display:flex;gap:8px;align-items:center}
+html[data-theme=dia] :is(.rail-sec,.amen,.welcome,.wed,.sec,.ins,.phead) .photo-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 /* Cambio suave entre día y noche */
 html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color .6s,border-color .6s,box-shadow .6s!important}
 
