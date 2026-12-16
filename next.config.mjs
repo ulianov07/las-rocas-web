@@ -3,7 +3,7 @@ const nextConfig = {
   poweredByHeader: false,
   // La página es public/index.html (una sola página con sus vistas); las rutas /api son de Next.
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/index.html' }] }
+    return { beforeFiles: [{ source: '/', destination: '/index.html' }, { source: '/dia', destination: '/index.html' }, { source: '/noche', destination: '/index.html' }] }
   },
   async headers() {
     return [

@@ -422,8 +422,17 @@
       const total = () => { clamp(A); clamp(C); $('#nye-total').textContent = money(Number(A.value) * 99 + Number(C.value) * 49.5); $('#nye-many').hidden = Number(A.value) + Number(C.value) <= 4 }
       buy.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (!b) return; const [n, d] = b.dataset.step.split(':'); const el = buy.elements[n]; el.value = String(Number(el.value || 0) + Number(d)); total() })
       A.addEventListener('change', total); C.addEventListener('change', total); total()
+      // Link de compra de boletos (window.LR_GALA_URL en index.html): si existe, el botón lleva directo a comprar.
+      const GALA = (window.LR_GALA_URL || '').trim()
+      if (GALA) {
+        buy.querySelector('.f2')?.setAttribute('hidden', '')
+        $('#nye-many')?.remove()
+        btn.textContent = T('Buy tickets')
+        const fine = buy.querySelectorAll('.nye-fine'); if (fine.length) fine[fine.length - 1].textContent = T('You will finish your purchase on our secure ticket page.')
+      }
       buy.addEventListener('submit', async (e) => {
         e.preventDefault(); total()
+        if (GALA) { track('click', 'compra-boletos'); window.open(GALA, '_blank', 'noopener'); return }
         const problem = check('evento', buy)
         if (problem) { err.textContent = T(problem); err.hidden = false; return }
         err.hidden = true; btn.disabled = true; const label = btn.textContent; btn.textContent = T('Sending...')
