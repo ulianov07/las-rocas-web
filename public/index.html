@@ -666,17 +666,57 @@ html[data-theme=dia] .tabs-bar button[aria-selected=true]{background:#fff;color:
 html[data-theme=dia] :is(.rail-sec,.amen,.welcome,.wed,.sec,.ins,.phead) .photo-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
 .contact .photo-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
 main[data-view=spa]+main .contact,main[data-view=spa]~#contact-block{background:transparent}
+
+/* MENÚ DE CELULAR: idioma, día/noche, Book Now y el botón redondo de tres rayitas */
+.lang-m{display:none}
+.burger{display:none}
+@media(max-width:1260px){
+ .lang-m{display:inline-flex;align-items:center;gap:2px;padding:0 4px;height:42px;border-radius:999px;border:1px solid rgba(var(--hi),.3);background:rgba(var(--hi),.06);font-size:12px;letter-spacing:.1em;opacity:1;margin-left:auto}
+ .lang-m button{padding:6px 7px;font-weight:500}
+ .links .lang{display:none}
+ .brand{margin-right:0}
+ .burger{display:grid;place-content:center;gap:5px;flex:none;width:46px;height:46px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid var(--gold);background:rgba(var(--gold-rgb),.16);cursor:pointer;box-shadow:0 0 0 4px rgba(var(--gold-rgb),.1),0 6px 18px rgba(0,0,0,.25);transition:background .3s,transform .3s}
+ .burger:hover{background:rgba(var(--gold-rgb),.3)}
+ .burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--fg);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+ .burger[aria-expanded=true]{background:var(--gold)}
+ .burger[aria-expanded=true] i{background:#18120a}
+ .burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ .burger[aria-expanded=true] i:nth-child(2){opacity:0}
+ .burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .links.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:calc(100% + 10px);right:0;left:0;padding:10px;border-radius:24px;background:rgba(var(--ink-rgb),.97);border:1px solid rgba(var(--hi),.14);box-shadow:0 30px 70px rgba(0,0,0,.45);max-height:calc(100svh - 120px);overflow:auto;-webkit-overflow-scrolling:touch;animation:menuIn .3s cubic-bezier(.2,.8,.2,1)}
+ .links.open>a,.links.open .more>summary{padding:15px 18px;font-size:16px;border-radius:14px;opacity:1}
+ .links.open>a+a{border-top:1px solid rgba(var(--hi),.07)}
+ .links.open .more .menu{position:static;background:none;border:0;box-shadow:none;padding:0 0 0 10px}
+ .links.open .more .menu a{font-size:15px;padding:12px 18px}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+html[data-theme=dia] .burger{background:linear-gradient(135deg,rgba(255,196,0,.25),rgba(243,147,20,.25));border-color:var(--orange)}
+html[data-theme=dia] .burger i{background:var(--indigo)}
+html[data-theme=dia] .burger[aria-expanded=true]{background:linear-gradient(135deg,var(--sun),var(--orange))}
+html[data-theme=dia] .links.open{background:#fff;box-shadow:0 30px 70px rgba(20,60,110,.25)}
+html[data-theme=dia] .lang-m{background:rgba(255,255,255,.7);border-color:rgba(28,35,84,.18)}
+@media(max-width:760px){
+ nav.top{gap:5px;padding:6px 6px 6px 12px}
+ .lang-m{height:38px;font-size:11px}.lang-m button{padding:5px 5px}
+ .mode{width:38px;height:38px;margin-left:0}
+ .book{padding:11px 13px;font-size:10.5px;letter-spacing:.1em;margin-left:0}
+ .burger{width:42px;height:42px;margin-left:0}
+}
+@media(max-width:370px){
+ nav.top{gap:4px;padding:5px 5px 5px 10px}
+ .brand-logo{height:40px;margin:0 0 0 -4px}
+ .lang-m{height:34px;font-size:10.5px;padding:0 2px}.lang-m i{display:none}.lang-m button{padding:4px 4px}
+ .mode{width:34px;height:34px}.mode svg{width:17px;height:17px}
+ .book{padding:10px 10px;font-size:9.5px;letter-spacing:.06em}
+ .burger{width:38px;height:38px;gap:4px}.burger i{width:17px}
+ .burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+}
 /* Cambio suave entre día y noche */
 html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color .6s,border-color .6s,box-shadow .6s!important}
 
 /* ===================== CELULAR ===================== */
 @media(max-width:760px){
- nav.top{top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));padding:6px 6px 6px 16px}
- .book{padding:11px 14px;font-size:11px;letter-spacing:.1em;margin-left:4px}
- .mode{width:38px;height:38px}
- .burger{padding:6px 8px}
- .links.open{max-height:calc(100svh - 110px);overflow:auto;-webkit-overflow-scrolling:touch}
- .links.open>a,.links.open .more>summary{padding:14px 16px;font-size:15px}
+ nav.top{top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px))}
  .wx{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:14px;transform:scale(.92);transform-origin:bottom right}
  .hero{min-height:560px;height:100svh}
  .name{bottom:20%}
@@ -706,7 +746,6 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
  .phead{padding-block:130px 50px}
  .mh{flex-wrap:wrap}
 }
-@media(max-width:380px){.book{display:none}}
 @media(max-width:760px){html[data-theme=noche] .rail-sec .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(4,10,20,.75) 14%,rgba(4,10,20,.6) 55%,rgba(4,10,20,.45) 80%,var(--ink) 100%)}}
 </style>
 
@@ -717,9 +756,10 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
   <details class="more"><summary>More</summary><div class="menu g"><a href="#attractions">What to do in Rosarito</a><a href="#insurance">Insurance</a><a href="#know-before-you-go">Know before you go</a><a href="#about">About us</a></div></details>
   <span class="lang" role="group" aria-label="Change language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">·</i><button type="button" data-lang="es">ES</button></span>
  </div>
+ <span class="lang lang-m" role="group" aria-label="Change language"><button type="button" data-lang="en">EN</button><i aria-hidden="true">·</i><button type="button" data-lang="es">ES</button></span>
  <button type="button" class="mode" id="mode" aria-label="Day version" title="Day / night"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
  <a class="book" href="#rooms" data-req="reserva">Book Now</a>
- <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+ <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </nav>
 
 <!-- ============ HOME ============ -->
@@ -1211,14 +1251,14 @@ function setDine(k){dAuto=!DV[k];dShowVenue(DV[k]?k:'meson');if(!dRaf)dTick()}
 function stopDine(){clearTimeout(dTm);if(dRaf){cancelAnimationFrame(dRaf);dRaf=null}}
 /* ROOM DETAIL */
 const RD={
- 'king':{n:'Oceanfront King Room',k:'Ocean view',tl:'Where simplicity meets the sea.',s:[['King','Bed'],['2','Guests'],['Terrace','Oceanfront']],b:['Couples','Solo travelers','Weekend escapes'],p:['Sometimes, all you need is the ocean. Our Oceanfront King Room is a comfortable, inviting retreat for couples or solo travelers looking to slow down and enjoy Baja by the sea.','Step onto your private oceanfront terrace to feel the Pacific breeze, listen to the waves below and watch another sunset unfold. After a day exploring Rosarito or nearby K38, let the sound of the ocean set the pace for the evening.'],a:['King bed','Private oceanfront terrace','High-speed Wi-Fi','Private bathroom','Cable / satellite TV','Telephone','Linens and towels','Non-smoking'],i:3},
- 'double':{n:'Oceanfront Double Room',k:'Ocean view',tl:'Memories are better shared.',s:[['2 Double','Beds'],['4','Guests'],['Terrace','Oceanfront']],b:['Families','Friends','Surf trips','Baja road trips'],p:['Baja is even better together. With two double beds and a private oceanfront terrace, the Oceanfront Double Room is a comfortable home base for families and friends exploring Rosarito and the Baja coast.','Start the morning with the Pacific outside your door, spend the day surfing K38 or by the pool, and come back together for sunset from your own terrace.'],a:['2 double beds','Private oceanfront terrace','Daily room service','Wireless internet','Cable / satellite TV','Telephone','Linens and towels','Non-smoking'],i:3},
- 'gaviotas':{n:'Oceanfront Gaviotas King Suite',k:'Fourth floor',tl:'Where the ocean meets the sky.',s:[['King','Bed'],['2','Guests'],['4th','Floor']],b:['Couples','Anniversaries','Romantic celebrations','Special occasions'],p:['Perched on the fourth floor at the highest point of our oceanfront accommodations, Gaviotas gives you a view of Las Rocas where the Pacific seems to stretch forever.','Step onto your private terrace for elevated ocean views and Baja sunsets, then settle beside your fireplace as the evening cools. An intimate suite made for two.'],a:['King bed','Fireplace','Private oceanfront terrace','Coffee maker','Microwave','Mini fridge','Hairdryer','Room service','Wireless internet','Non-smoking'],i:4},
- 'junior-king':{n:'Oceanfront Junior King Suite',k:'Third floor',tl:'Romance by the sea.',s:[['King','Bed'],['2','Guests'],['3rd','Floor']],b:['Couples','Romantic getaways','Anniversaries'],p:['Designed for couples who want a little more room to slow down, the Junior King Suite combines Pacific views with the warmth of a fireplace.','Enjoy quiet mornings on your private terrace, explore Baja during the day and return for a glass of wine beside the fire as evening settles over the ocean.'],a:['King bed','Fireplace','Private oceanfront terrace','Coffee maker','Microwave','Mini fridge','Wireless internet','Cable / satellite TV','Non-smoking'],i:4},
- 'junior-queen':{n:'Junior Suite, Two Queen Beds',k:'Second floor',tl:'More space. More time together.',s:[['2 Queen','Beds'],['4','Guests'],['2nd','Floor']],b:['Families','Friends','Couples traveling together'],p:['Spacious enough to share and comfortable enough to feel at home, this suite is designed for families, friends or couples traveling together.','Enjoy the Pacific from your private terrace, gather around the fireplace after a day exploring Baja and settle into two queen beds when the day is done.'],a:['2 queen beds','Fireplace','Private oceanfront terrace','Ceiling fans','Coffee maker','Microwave','Mini fridge','Hairdryer','Room service','Wireless internet'],i:3},
- 'garden-king':{n:'Oceanfront Garden King Suite',k:'Garden level',tl:'Steps from the gardens. Feet from the ocean.',s:[['King','Bed'],['2','Guests'],['Garden','Level']],b:['Couples','Relaxing getaways','Easy resort access'],p:['Wake up close to the gardens with the Pacific right in front of you. The Garden King Suite combines the romance of a king suite and fireplace with easy access to the resort’s outdoor areas.','Enjoy slow mornings on your terrace, step out to the gardens and the ocean, and return in the evening to relax beside the fire.'],a:['King bed','Fireplace','Private oceanfront terrace','Outdoor setting','Coffee maker','Microwave','Mini fridge','Hairdryer','Daily room service','Non-smoking'],i:5},
- 'garden-two-king':{n:'Garden Suite, Two King Beds',k:'Garden level',tl:'Made for sharing extraordinary moments.',s:[['2 King','Beds'],['4','Guests'],['Garden','Level']],b:['Families','Friends','Couples traveling together','Small groups'],p:['Some Baja escapes are better shared. Two king beds give families, friends or couples traveling together plenty of room, with the gardens and the Pacific right outside.','Spend the day by the pool or exploring Rosarito, gather on your terrace for sunset and end the evening together beside the fireplace.'],a:['2 king beds','Fireplace','Private oceanfront terrace','Outdoor setting','Coffee maker','Microwave','Mini fridge','Daily room service','Wireless internet','Non-smoking'],i:4},
- 'two-story':{n:'Two-Bedroom Two-Story Suite',k:'Signature suite',tl:'Our signature oceanfront accommodation.',s:[['2','Bedrooms'],['2','Floors'],['2','Terraces']],b:['Families','Friends','Celebrations','Special occasions'],p:['Experience Las Rocas on two levels. Spread across two floors overlooking the Pacific, this suite gives families, friends and couples traveling together room to come together and room to unwind.','Wake up to the waves and take in the sunset from your private terraces, with two bedrooms, a second bathroom and generous living spaces.'],a:['Two bedrooms','King bed','Second bathroom','Private oceanfront terraces','Spacious living areas','Coffee maker','Microwave','Mini fridge','Hairdryer','Non-smoking'],i:4}};
+ 'king':{n:'Oceanfront King Room',k:'Ocean view',tl:"Where Simplicity Meets the Sea.",s:[['King','Bed'],['2','Guests'],['Terrace','Oceanfront']],b:["Couples", "Solo Travelers", "Weekend Escapes"],p:["Sometimes, all you need is the ocean. Our Oceanfront King Room is a comfortable and inviting retreat for couples or solo travelers looking to slow down and enjoy Baja by the sea.", "Step onto your private oceanfront terrace to feel the Pacific breeze, listen to the waves below, and watch another unforgettable sunset unfold.", "After a day exploring Rosarito, nearby K38, or simply relaxing around the resort, return to your king-size bed and let the sound of the ocean set the pace for the evening.", "Simple, comfortable, and unmistakably Las Rocas."],a:['King bed','Private oceanfront terrace','High-speed Wi-Fi','Private bathroom','Cable / satellite TV','Telephone','Linens and towels','Non-smoking'],i:3},
+ 'double':{n:'Oceanfront Double Room',k:'Ocean view',tl:"Memories Are Better Shared.",s:[['2 Double','Beds'],['4','Guests'],['Terrace','Oceanfront']],b:["Families", "Friends", "Surf Trips", "Baja Road Trips"],p:["Baja is even better when you experience it together. Featuring two double beds and a private oceanfront terrace, our Oceanfront Double Room gives families and friends a comfortable home base for exploring Rosarito and the Baja coast.", "Start the morning with the Pacific Ocean outside your door, spend the day surfing nearby K38, relaxing by the pool, or discovering Baja, and come back together for sunset from your own private terrace.", "A relaxed oceanfront stay made for sharing the experience."],a:['2 double beds','Private oceanfront terrace','Daily room service','Wireless internet','Cable / satellite TV','Telephone','Linens and towels','Non-smoking'],i:3},
+ 'gaviotas':{n:'Oceanfront Gaviotas King Suite',k:'Fourth floor',tl:"Where the Ocean Meets the Sky.",s:[['King','Bed'],['2','Guests'],['4th','Floor']],b:["Couples", "Anniversaries", "Romantic Celebrations", "Special Occasions"],p:["Perched on the fourth floor at the highest point of our oceanfront accommodations, the Gaviotas King Suite gives you a different perspective of Las Rocas—one where the Pacific seems to stretch forever.", "Step onto your private terrace for elevated ocean views and spectacular Baja sunsets, then settle beside your fireplace as the evening cools.", "With a king-size bed and an intimate atmosphere made for two, Gaviotas is an especially memorable choice for anniversaries, romantic celebrations, or simply escaping together.", "For those who come to Las Rocas for the view, this is where the ocean meets the sky."],a:['King bed','Fireplace','Private oceanfront terrace','Coffee maker','Microwave','Mini fridge','Hairdryer','Room service','Wireless internet','Non-smoking'],i:4},
+ 'junior-king':{n:'Oceanfront Junior King Suite',k:'Third floor',tl:"Romance by the Sea.",s:[['King','Bed'],['2','Guests'],['3rd','Floor']],b:["Couples", "Romantic Getaways", "Anniversaries"],p:["Designed for couples who want a little more room to slow down, our Oceanfront Junior King Suite combines Pacific Ocean views with the warmth and intimacy of a fireplace.", "Located on the third floor, the suite invites you to enjoy quiet mornings on your private oceanfront terrace, explore Baja during the day, and return for a glass of wine beside the fireplace as evening settles over the Pacific.", "Perfect for romantic weekends, anniversaries, or simply taking time for each other."],a:['King bed','Fireplace','Private oceanfront terrace','Coffee maker','Microwave','Mini fridge','Wireless internet','Cable / satellite TV','Non-smoking'],i:4},
+ 'junior-queen':{n:'Junior Suite, Two Queen Beds',k:'Second floor',tl:"More Space. More Time Together.",s:[['2 Queen','Beds'],['4','Guests'],['2nd','Floor']],b:["Families", "Friends", "Couples Traveling Together"],p:["Spacious enough to share and comfortable enough to make yourself at home, our Oceanfront Junior Suite with Two Queen Beds is designed for families, friends, or couples traveling together.", "Enjoy the Pacific Ocean from your private terrace, gather around the fireplace after a day exploring Baja, and settle into two comfortable queen-size beds when the day is done.", "Located on the second floor, it’s an easygoing oceanfront retreat with extra space for making memories together."],a:['2 queen beds','Fireplace','Private oceanfront terrace','Ceiling fans','Coffee maker','Microwave','Mini fridge','Hairdryer','Room service','Wireless internet'],i:3},
+ 'garden-king':{n:'Oceanfront Garden King Suite',k:'Garden level',tl:"Steps from the Gardens. Just Feet from the Ocean.",s:[['King','Bed'],['2','Guests'],['Garden','Level']],b:["Couples", "Relaxing Getaways", "Guests Who Prefer Easy Resort Access"],p:["Wake up close to the gardens with the Pacific Ocean right in front of you. Located on the garden level, our Oceanfront Garden King Suite combines the romance of a king-size suite and fireplace with convenient access to the resort’s outdoor areas.", "Enjoy slow mornings on your private oceanfront terrace, step outside to experience Las Rocas’ gardens and oceanfront surroundings, and return in the evening to relax beside the fireplace.", "It’s an inviting choice for couples who want romance, comfort, and easy access to the Las Rocas experience."],a:['King bed','Fireplace','Private oceanfront terrace','Outdoor setting','Coffee maker','Microwave','Mini fridge','Hairdryer','Daily room service','Non-smoking'],i:5},
+ 'garden-two-king':{n:'Garden Suite, Two King Beds',k:'Garden level',tl:"Made for Sharing Extraordinary Moments.",s:[['2 King','Beds'],['4','Guests'],['Garden','Level']],b:["Families", "Friends", "Couples Traveling Together", "Small Groups"],p:["Some Baja escapes are simply better shared. Our Oceanfront Garden Suite with Two King Beds offers generous sleeping space for families, friends, or couples traveling together, while its garden-level location keeps you connected to the resort’s outdoor spaces and the Pacific Ocean beyond.", "Spend the day by the pool or exploring Rosarito, gather on your private oceanfront terrace for sunset, and end the evening together beside the fireplace.", "Two king-size beds make this one of our most comfortable choices for guests who want to experience Las Rocas together without sacrificing space."],a:['2 king beds','Fireplace','Private oceanfront terrace','Outdoor setting','Coffee maker','Microwave','Mini fridge','Daily room service','Wireless internet','Non-smoking'],i:4},
+ 'two-story':{n:'Two-Bedroom Two-Story Suite',k:'Signature suite',tl:"Our Signature Oceanfront Accommodation.",s:[['2','Bedrooms'],['2','Floors'],['2','Terraces']],b:["Families", "Friends", "Couples Traveling Together", "Celebrations", "Special Occasions"],p:["Experience Las Rocas on two levels in our signature Oceanfront Two-Bedroom Two-Story Suite.", "Designed across two floors overlooking the Pacific Ocean, this spacious retreat gives families, friends, and couples traveling together room to come together—and room to unwind.", "Wake up to the soothing sound of the waves and take in breathtaking sunsets from your private oceanfront terraces. With two private bedrooms and generous living spaces, there’s room to come together and room to unwind.", "Whether you’re celebrating something special, traveling with family or friends, or simply looking for extra space to slow down by the sea, the Two-Bedroom Two-Story Suite offers one of the most distinctive ways to experience Las Rocas.", "Some stays are remembered for where you went. Others are remembered for how they made you feel. This is one of those stays."],a:['Two bedrooms','King bed','Second bathroom','Private oceanfront terraces','Spacious living areas','Coffee maker','Microwave','Mini fridge','Hairdryer','Non-smoking'],i:4}};
 let rdIdx=0,rdTm=null,rdN=0;
 function rdShow(i){rdIdx=(i+rdN)%rdN;$$('#rd-main > .ph').forEach((d,j)=>d.classList.toggle('on',j===rdIdx));$$('#rd-row button').forEach((b,j)=>b.setAttribute('aria-current',j===rdIdx));$('#rd-main .cnt').textContent=(rdIdx+1)+' / '+rdN;
  clearTimeout(rdTm);if(!rm)rdTm=setTimeout(()=>rdShow(rdIdx+1),4500)}
