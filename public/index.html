@@ -30,7 +30,7 @@
 </head>
 <body>
 <script>/* Link para comprar boletos de la gala. Pégalo entre las comillas; vacío = formulario de solicitud. */
-window.LR_GALA_URL=''</script>
+window.LR_GALA_URL='https://www.eventbrite.com.mx/e/las-rocas-new-years-eve-2027-tickets-2004740386462?aff=oddtdtcreator'</script>
 <style>
 /* One long evening on the cliff: night video, sunset gold, deep Pacific blue. Light serif for names, thin geometric sans for the rest, glass for every panel. Each menu item opens its own view. */
 :root{
@@ -62,14 +62,14 @@ section{position:relative;isolation:isolate}
 
 /* NAV */
 nav.top{position:fixed;z-index:30;top:calc(16px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
- max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(var(--ink-rgb),.42)}
+ max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 10px 8px 22px;border-radius:999px;background:rgba(var(--ink-rgb),.42)}
 .brand{display:flex;flex-direction:column;line-height:1;margin-right:auto;text-decoration:none}
 .brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.22em}
 .brand span{font-size:8.5px;letter-spacing:.5em;color:var(--gold);margin-top:3px}
 .brand{flex:none}
-.brand-logo{display:block;height:76px;width:auto;margin:-12px 0 -12px -10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.brand-logo{display:block;height:64px;width:auto;margin:-4px 0 -4px -8px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
 .brand-logo.dia{display:none}
-@media (max-width:600px){.brand-logo{height:50px;margin:-4px 0 -4px -12px}}
+@media (max-width:600px){.brand-logo{height:48px;margin:-2px 0 -2px -6px}}
 /* Botón día / noche */
 .mode{flex:none;display:grid;place-items:center;width:42px;height:42px;margin-left:4px;border-radius:50%;border:1px solid rgba(var(--hi),.3);background:rgba(var(--hi),.06);color:var(--fg);cursor:pointer;padding:0;transition:background .3s,transform .5s}
 .mode:hover{background:rgba(var(--hi),.14);transform:rotate(20deg)}
@@ -578,17 +578,9 @@ html[data-theme=dia] .name .rule{background:linear-gradient(90deg,transparent,va
 html[data-theme=dia] .name p{color:#fff;text-shadow:0 2px 14px rgba(6,40,90,.7);font-weight:400}
 html[data-theme=dia] .wx svg{stroke:var(--orange)}
 /* Fondos de foto: lavados en luz de mañana, siempre difuminados hacia la arena */
-html[data-theme=dia] .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(247,243,234,.62) 20%,rgba(247,243,234,.42) 50%,rgba(247,243,234,.62) 80%,var(--ink) 100%)}
-html[data-theme=dia] .rail-sec .photo-bg::after{background:linear-gradient(90deg,rgba(247,243,234,.92) 0%,rgba(247,243,234,.7) 42%,rgba(247,243,234,.25) 72%,rgba(247,243,234,.45)),linear-gradient(180deg,var(--ink) 0%,transparent 16%,transparent 80%,var(--ink))}
-html[data-theme=dia] .wed .photo-bg::after{background:linear-gradient(90deg,rgba(247,243,234,.85),rgba(247,243,234,.35) 60%,rgba(247,243,234,.15)),linear-gradient(180deg,var(--ink),transparent 18%,transparent 80%,var(--ink))}
 html[data-theme=dia] .rb.soft{filter:blur(22px) brightness(1.08)}
-html[data-theme=dia] main[data-view=spa]::before{filter:blur(7px) brightness(1.12) saturate(105%);opacity:.38}
 html[data-theme=dia] .rd .bgx{filter:blur(18px) brightness(1.1);opacity:.45}
 html[data-theme=dia] .contact{background:radial-gradient(ellipse at 50% 0%,var(--sea),var(--ink) 70%)}
-html[data-theme=dia] .contact .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(247,243,234,.6) 22%,rgba(247,243,234,.55) 60%,rgba(247,243,234,.85) 100%)}
-html[data-theme=dia] .contact .cbox,html[data-theme=dia] .contact .award{background:rgba(255,255,255,.62)}
-html[data-theme=dia] .dine2 .dine-shade{background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(247,243,234,.7),transparent 75%),linear-gradient(180deg,rgba(247,243,234,.75),rgba(247,243,234,.45) 30%,rgba(247,243,234,.5) 65%,var(--ink) 100%)}
-html[data-theme=dia] .dine2 h2,html[data-theme=dia] .dine2 .lede,html[data-theme=dia] .dine2 .kick{text-shadow:0 2px 20px rgba(255,255,255,.9)}
 html[data-theme=dia] .venue-menu{background:rgba(255,255,255,.6)}
 html[data-theme=dia] .venue-menu button[aria-selected=true]{background:linear-gradient(135deg,var(--sun),var(--orange));color:var(--indigo)}
 /* Tarjetas sobre foto: el texto sigue blanco porque va sobre la foto oscurecida */
@@ -625,6 +617,37 @@ html[data-theme=dia] .links>a.nye{color:#07603f;background:linear-gradient(110de
 html[data-theme=dia] .links>a.nye::before{color:var(--orange)}
 html[data-theme=dia] .nye-info .ok,html[data-theme=dia] .nye-buy .ok{color:#ffe1a6}
 
+
+/* DÍA · secciones con foto: la foto se ve tal cual (solo un toque azul para leer el texto) y se funde en la arena por los bordes. Las habitaciones quedan como estaban. */
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]){--fg:#fff;--fg-rgb:255,255,255;--hi:255,255,255;--muted:rgba(255,255,255,.9);--faint:rgba(255,255,255,.72);--glass:rgba(255,255,255,.14);--edge:rgba(255,255,255,.42);color:var(--fg)}
+html[data-theme=dia] :is(.welcome,.amen,.contact,section.sec,.phead) .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.22),rgba(8,40,80,.32) 50%,rgba(8,40,80,.22))}
+html[data-theme=dia] .ins .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.35),rgba(8,40,80,.42) 50%,rgba(8,40,80,.35))}
+html[data-theme=dia] .rail-sec .photo-bg::after,html[data-theme=dia] .wed .photo-bg::after{background:linear-gradient(90deg,rgba(8,40,80,.6) 0%,rgba(8,40,80,.35) 45%,rgba(8,40,80,.08) 75%,rgba(8,40,80,.2))}
+html[data-theme=dia] .contact .photo-bg{filter:blur(4px) saturate(110%)}
+html[data-theme=dia] .contact .cbox,html[data-theme=dia] .contact .award{background:rgba(8,40,80,.32)}
+html[data-theme=dia] .dine2 .dine-shade{background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(8,40,80,.35),transparent 75%),linear-gradient(180deg,rgba(8,40,80,.3),rgba(8,40,80,.15) 40%,rgba(8,40,80,.2) 75%,var(--ink) 100%)}
+html[data-theme=dia] main[data-view=spa]::before{filter:blur(6px) saturate(110%) brightness(.9);opacity:1}
+html[data-theme=dia] main[data-view=spa] .menu-card,html[data-theme=dia] main[data-view=spa] .gc,html[data-theme=dia] main[data-view=spa] .ov-grid a,html[data-theme=dia] .ins .gc,html[data-theme=dia] .ins .insc{background:rgba(8,40,80,.34)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) :is(h3,.lede,p,.where,.crumbs,.num,b,span){text-shadow:0 1px 14px rgba(0,25,60,.55)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2{text-shadow:0 4px 34px rgba(0,25,60,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2 em{color:#9fe0ff}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .kick{color:var(--sun);text-shadow:0 1px 10px rgba(0,25,60,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid){border-color:rgba(255,255,255,.65)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid):hover{background:rgba(255,255,255,.16)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,25,60,.25)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .circle{border-color:rgba(255,255,255,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo *,html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo{text-shadow:none}
+html[data-theme=dia] .tabs-bar button[aria-selected=true]{background:#fff;color:var(--indigo)}
+@media(max-width:760px){html[data-theme=dia] .rail-sec .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.35),rgba(8,40,80,.5) 50%,rgba(8,40,80,.3))}}
+
+/* Gala: compra en Eventbrite, sin cantidades en la página */
+.nye-go{display:flex;flex-direction:column;gap:16px;align-items:stretch;text-align:left}
+.nye-go .btn.nye-big{justify-content:center;font-size:15px;letter-spacing:.2em;padding:22px 28px;width:100%;box-sizing:border-box}
+.nye-go .btn.nye-big2{justify-content:center;width:100%;box-sizing:border-box}
+.nye-go .nye-steps{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
+.nye-go .nye-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.55;color:var(--muted)}
+.nye-go .nye-steps b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(127,224,176,.5);color:#e9fff4;font:400 13px var(--sans)}
+.nye-go .nye-lock{font-size:13px;color:var(--faint);display:flex;gap:8px;align-items:center}
 /* Cambio suave entre día y noche */
 html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color .6s,border-color .6s,box-shadow .6s!important}
 
@@ -666,7 +689,7 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
  .mh{flex-wrap:wrap}
 }
 @media(max-width:380px){.book{display:none}}
-@media(max-width:760px){html[data-theme=dia] .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(247,243,234,.74) 16%,rgba(247,243,234,.62) 50%,rgba(247,243,234,.74) 84%,var(--ink) 100%)}html[data-theme=dia] .rail-sec .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(247,243,234,.78) 14%,rgba(247,243,234,.6) 55%,rgba(247,243,234,.4) 80%,var(--ink) 100%)}html[data-theme=noche] .rail-sec .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(4,10,20,.75) 14%,rgba(4,10,20,.6) 55%,rgba(4,10,20,.45) 80%,var(--ink) 100%)}}
+@media(max-width:760px){html[data-theme=noche] .rail-sec .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(4,10,20,.75) 14%,rgba(4,10,20,.6) 55%,rgba(4,10,20,.45) 80%,var(--ink) 100%)}}
 </style>
 
 <nav class="top g" aria-label="Main">
@@ -880,7 +903,7 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
      </ul>
      <div class="nye-price"><span>Adult</span><b>$99 USD</b></div>
      <div class="nye-price"><span>Child</span><b>$49.50 USD</b></div>
-     <p class="nye-fine">Up to 4 tickets per purchase. For larger groups or the gala with a room, our reservations team will help you. Refunds up to 10 days before the event.</p>
+     <p class="nye-fine">For larger groups or the gala with a room, our reservations team will help you. Refunds up to 10 days before the event.</p>
      <p class="nye-call">From the U.S. <a href="tel:+16197597429">(619) 759 7429</a> · Toll free <a href="tel:+18664458909">1 866 445 8909</a><br>From Mexico <a href="tel:+526611061561">+52 661 106 1561</a> · <a href="tel:+526616149850">+52 661 614 9850</a><br>Lisa, AI concierge 24/7 <a href="tel:+16197597429">+1 619 759 7429</a></p>
     </div>
     <form class="g nye-buy" id="nye-buy" novalidate>
