@@ -19,7 +19,9 @@
     const raw = n.nodeValue, key = raw.replace(/\s+/g, ' ').trim()
     if (!key) return
     const es = ES[key]
-    if (es) n.nodeValue = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, (_m, a, b) => a + es + b)
+    if (!es || es === key) return
+    const next = raw.replace(/^(\s*)[\s\S]*?(\s*)$/, (_m, a, b) => a + es + b)
+    if (next !== raw) n.nodeValue = next // escribir solo si cambia: evita que el observador se llame a sí mismo sin fin
   }
   function trTree(root) {
     if (root.nodeType === 3) return trText(root)
@@ -27,7 +29,7 @@
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) })
     const nodes = []; let n; while ((n = w.nextNode())) nodes.push(n)
     nodes.forEach(trText)
-    ;[root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')].forEach((el) => ATTRS.forEach((a) => { const v = el.getAttribute && el.getAttribute(a); if (v && ES[v]) el.setAttribute(a, ES[v]) }))
+    ;[root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')].forEach((el) => ATTRS.forEach((a) => { const v = el.getAttribute && el.getAttribute(a); if (v && ES[v] && ES[v] !== v) el.setAttribute(a, ES[v]) }))
   }
   document.documentElement.lang = LANG
   if (LANG === 'es') {
