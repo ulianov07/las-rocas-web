@@ -43,7 +43,7 @@ window.LR_GALA_URL='https://www.eventbrite.com.mx/e/las-rocas-new-years-eve-2027
 body{background:var(--ink);color:var(--fg);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.g{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 60px rgba(0,0,0,.28)}
+.g{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 24px 60px rgba(0,0,0,.28)}
 .kick{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400}
 h2{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.2vw,76px);line-height:1.03;letter-spacing:.01em;text-wrap:balance;margin-top:14px;text-shadow:0 6px 40px rgba(0,0,0,.4)}
 h2 em{font-style:italic;color:var(--sand)}
@@ -124,7 +124,7 @@ nav.top{position:fixed;z-index:30;top:calc(16px + env(safe-area-inset-top,0px));
 .rooms{overflow:hidden}
 .rb{position:absolute;left:0;right:0;bottom:0;height:100%;z-index:-1;background:url(bg-cliff.jpg) center bottom/cover no-repeat}
 .rb.sharp{-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 14%,#000 40%,transparent 70%);mask-image:linear-gradient(to top,transparent 0%,#000 14%,#000 40%,transparent 70%)}
-.rb.soft{filter:blur(22px) brightness(.8);transform:scale(1.06);-webkit-mask-image:linear-gradient(to top,transparent 30%,#000 50%,transparent 92%);mask-image:linear-gradient(to top,transparent 30%,#000 50%,transparent 92%)}
+.rb.soft{background-image:url(bg-cliff-soft.jpg);filter:brightness(.8);transform:scale(1.06);-webkit-mask-image:linear-gradient(to top,transparent 30%,#000 50%,transparent 92%);mask-image:linear-gradient(to top,transparent 30%,#000 50%,transparent 92%)}
 .rooms::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink) 0%,rgba(var(--ink-rgb),.6) 35%,rgba(var(--ink-rgb),.15) 65%,rgba(var(--ink-rgb),.4) 88%,var(--ink) 100%)}
 .filter{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .filter button{font:400 13px var(--sans);color:var(--fg);padding:10px 18px;border-radius:999px;border:1px solid var(--edge);background:rgba(var(--ink-rgb),.3);cursor:pointer}
@@ -264,10 +264,10 @@ footer a{text-decoration:none;margin-left:18px}
 .rail-sec .photo-bg,.amen .photo-bg,.welcome .photo-bg,.wed .photo-bg,.sec .photo-bg,.ins .photo-bg,.phead .photo-bg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 /* SPA BG */
 main[data-view=spa]{position:relative;isolation:isolate}
-main[data-view=spa]::before{content:"";position:fixed;inset:-30px;z-index:-2;background:url(bg-spa-beach.jpg) center/cover;filter:blur(7px) brightness(.5) saturate(115%)}
+main[data-view=spa]::before{content:"";position:fixed;inset:0;z-index:-2;background:url(bg-spa-soft.jpg) center/cover;filter:brightness(.5) saturate(115%)}
 main[data-view=spa] .sec{background:transparent}
 /* CONTACT BG */
-.contact .photo-bg{background-image:url(bg-contact.jpg);filter:blur(5px) saturate(115%);transform:scale(1.06)}
+.contact .photo-bg{background-image:url(bg-contact-soft.jpg);filter:saturate(115%);transform:scale(1.06)}
 .contact .photo-bg::after{background:linear-gradient(180deg,var(--ink) 0%,rgba(var(--ink-rgb),.45) 22%,rgba(var(--ink-rgb),.4) 60%,rgba(var(--ink-rgb),.8) 100%)}
 .contact .cbox,.contact .award{background:rgba(var(--hi),.1)}
 /* DINING RING */
@@ -578,7 +578,7 @@ html[data-theme=dia] .name .rule{background:linear-gradient(90deg,transparent,va
 html[data-theme=dia] .name p{color:#fff;text-shadow:0 2px 14px rgba(6,40,90,.7);font-weight:400}
 html[data-theme=dia] .wx svg{stroke:var(--orange)}
 /* Fondos de foto: lavados en luz de mañana, siempre difuminados hacia la arena */
-html[data-theme=dia] .rb.soft{filter:blur(22px) brightness(1.08)}
+html[data-theme=dia] .rb.soft{filter:brightness(1.08)}
 html[data-theme=dia] .rd .bgx{filter:blur(18px) brightness(1.1);opacity:.45}
 html[data-theme=dia] .contact{background:radial-gradient(ellipse at 50% 0%,var(--sea),var(--ink) 70%)}
 html[data-theme=dia] .venue-menu{background:rgba(255,255,255,.6)}
@@ -619,22 +619,22 @@ html[data-theme=dia] .nye-info .ok,html[data-theme=dia] .nye-buy .ok{color:#ffe1
 
 
 /* DÍA · secciones con foto: la foto se ve tal cual (solo un toque azul para leer el texto) y se funde en la arena por los bordes. Las habitaciones quedan como estaban. */
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]){--fg:#fff;--fg-rgb:255,255,255;--hi:255,255,255;--muted:rgba(255,255,255,.9);--faint:rgba(255,255,255,.72);--glass:rgba(255,255,255,.14);--edge:rgba(255,255,255,.42);color:var(--fg)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]){--fg:#fff;--fg-rgb:255,255,255;--hi:255,255,255;--muted:rgba(255,255,255,.9);--faint:rgba(255,255,255,.72);--glass:rgba(255,255,255,.14);--edge:rgba(255,255,255,.42);color:var(--fg)}
 html[data-theme=dia] :is(.welcome,.amen,.contact,section.sec,.phead) .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.22),rgba(8,40,80,.32) 50%,rgba(8,40,80,.22))}
 html[data-theme=dia] .ins .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.35),rgba(8,40,80,.42) 50%,rgba(8,40,80,.35))}
 html[data-theme=dia] .rail-sec .photo-bg::after,html[data-theme=dia] .wed .photo-bg::after{background:linear-gradient(90deg,rgba(8,40,80,.6) 0%,rgba(8,40,80,.35) 45%,rgba(8,40,80,.08) 75%,rgba(8,40,80,.2))}
-html[data-theme=dia] .contact .photo-bg{filter:blur(4px) saturate(110%)}
+html[data-theme=dia] .contact .photo-bg{filter:saturate(110%)}
 html[data-theme=dia] .contact .cbox,html[data-theme=dia] .contact .award{background:rgba(8,40,80,.32)}
 html[data-theme=dia] .dine2 .dine-shade{background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(8,40,80,.35),transparent 75%),linear-gradient(180deg,rgba(8,40,80,.3),rgba(8,40,80,.15) 40%,rgba(8,40,80,.2) 75%,var(--ink) 100%)}
-html[data-theme=dia] main[data-view=spa]::before{filter:blur(6px) saturate(110%) brightness(.9);opacity:1}
+html[data-theme=dia] main[data-view=spa]::before{filter:saturate(110%) brightness(.9);opacity:1}
 html[data-theme=dia] main[data-view=spa] .menu-card,html[data-theme=dia] main[data-view=spa] .gc,html[data-theme=dia] main[data-view=spa] .ov-grid a,html[data-theme=dia] .ins .gc,html[data-theme=dia] .ins .insc{background:rgba(8,40,80,.34)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) :is(.lede,.where,.crumbs,.feat h3){text-shadow:0 1px 12px rgba(0,25,60,.5)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2{text-shadow:0 4px 34px rgba(0,25,60,.6)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) h2 em{color:#9fe0ff}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .kick{color:var(--sun);text-shadow:0 1px 10px rgba(0,25,60,.6)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid){border-color:rgba(255,255,255,.65)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .btn:not(.solid):hover{background:rgba(255,255,255,.16)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,25,60,.25)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) :is(.lede,.where,.crumbs,.feat h3){text-shadow:0 1px 12px rgba(0,25,60,.5)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) h2{text-shadow:0 4px 34px rgba(0,25,60,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) h2 em{color:#9fe0ff}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .kick{color:var(--sun);text-shadow:0 1px 10px rgba(0,25,60,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .btn:not(.solid){border-color:rgba(255,255,255,.65)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .btn:not(.solid):hover{background:rgba(255,255,255,.16)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .g{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 50px rgba(0,25,60,.25)}
 /* DÍA · sin niebla y más fluido: tarjetas sólidas en vez de cristal esmerilado (el desenfoque de fondo era lo que se veía lechoso y lo que trababa el scroll) */
 html[data-theme=dia] {--muted:rgba(28,35,84,.84);--faint:rgba(28,35,84,.64)}
 html[data-theme=dia] .g{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;border-color:rgba(28,35,84,.08)}
@@ -642,16 +642,16 @@ html[data-theme=dia] nav.top{background:rgba(255,255,255,.88);backdrop-filter:bl
 html[data-theme=dia] .links.open,html[data-theme=dia] .more .menu{background:#fff}
 html[data-theme=dia] .wx{background:rgba(255,255,255,.82)}
 html[data-theme=dia] .rooms .g{background:var(--glass);border-color:var(--edge);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g{background:rgba(8,40,80,.46);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,25,60,.25)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .g .g{background:rgba(255,255,255,.08)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .g{background:rgba(8,40,80,.46);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 50px rgba(0,25,60,.25)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .g .g{background:rgba(255,255,255,.08)}
 html[data-theme=dia] :is(.nye-teaser,main[data-view=new-year]) .g{background:rgba(6,30,23,.55);border-color:rgba(127,224,176,.28)}
 html[data-theme=dia] :is(.nye-teaser,main[data-view=new-year]) .g .g{background:rgba(127,224,176,.06)}
 html[data-theme=dia] .rd .bgx{opacity:1;filter:blur(16px) brightness(.97) saturate(110%)}
 html[data-theme=dia] .rd::after{background:linear-gradient(180deg,rgba(247,243,234,.2),rgba(247,243,234,0) 40%,var(--ink) 100%)}
 html[data-theme=dia] .mc{background:#fff}
 
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .circle{border-color:rgba(255,255,255,.6)}
-html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo *,html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.sec:has(>.photo-bg),.phead:has(.photo-bg),main[data-view=spa]) .insc .logo{text-shadow:none}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .circle{border-color:rgba(255,255,255,.6)}
+html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .insc .logo *,html[data-theme=dia] :is(.welcome,.rail-sec,.amen,.wed,.ins,.contact,.dine2,section.has-ph,main[data-view=spa]) .insc .logo{text-shadow:none}
 html[data-theme=dia] .tabs-bar button[aria-selected=true]{background:#fff;color:var(--indigo)}
 @media(max-width:760px){html[data-theme=dia] .rail-sec .photo-bg::after{background:linear-gradient(180deg,rgba(8,40,80,.35),rgba(8,40,80,.5) 50%,rgba(8,40,80,.3))}}
 
@@ -791,7 +791,7 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
  </section>
 
  <section class="sec" style="min-height:min(100svh,900px);display:grid;align-items:center;overflow:hidden" data-sec="spa">
-  <div class="photo-bg" style="background-image:url(bg-spa-beach.jpg);filter:blur(2px)"></div>
+  <div class="photo-bg" style="background-image:url(bg-spa-light.jpg)"></div>
   <div class="wrap center">
    <div class="kick">Holistic Spa</div><h2>Rest for the <em>mind, body</em> and spirit</h2>
    <p class="lede">A full-service spa with views of the Pacific. Signature treatments that support your mental, physical and spiritual wellbeing.</p>
@@ -868,7 +868,7 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
 
 <!-- ============ SPA ============ -->
 <main data-view="spa" hidden>
- <section class="phead" style="min-height:min(62svh,560px)"><div class="photo-bg" style="background-image:url(bg-spa-beach.jpg);filter:blur(1.5px)"></div><div class="wrap center"><div class="crumbs"><a href="#home">Home</a> / Holistic Spa</div><h2>Holistic <em>Spa</em></h2><p class="lede">Be pampered in our full-service spa overlooking the Pacific. Signature treatments designed to uplift your mind, body and spirit.</p>
+ <section class="phead" style="min-height:min(62svh,560px)"><div class="photo-bg" style="background-image:url(bg-spa-light.jpg)"></div><div class="wrap center"><div class="crumbs"><a href="#home">Home</a> / Holistic Spa</div><h2>Holistic <em>Spa</em></h2><p class="lede">Be pampered in our full-service spa overlooking the Pacific. Signature treatments designed to uplift your mind, body and spirit.</p>
   <div class="tabs-bar g" role="tablist" id="spa-tabs" style="margin-top:30px"></div></div></section>
  <section class="sec" style="padding-top:40px"><div class="wrap" id="spa-pane"></div></section>
 </main>
@@ -1104,6 +1104,7 @@ html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color 
  </div>
 </section>
 
+<script>document.querySelectorAll('section').forEach(x=>{if(x.querySelector(':scope>.photo-bg'))x.classList.add('has-ph')})</script>
 <script>
 (()=>{
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1274,7 +1275,10 @@ const cards=items.map(([k,t,s])=>{const c=document.createElement('div');const ic
 let th=0,vel=rm?0:-0.045,drag=false,lx=0,tg=null,st=18,sp=360;
 function lay(){const W=wrap.clientWidth;if(!W)return;const cw=Math.min(250,Math.max(140,W*.15)),Rr=Math.max(W*.52,cw*2);wrap.style.height=cw*1.12+'px';ring.style.setProperty('--cw',cw+'px');st=(cw+22)/Rr*180/Math.PI;sp=N*st;
  cards.forEach((c,i)=>{const a=((i*st+th)%sp+sp*1.5)%sp-sp/2,ab=Math.abs(a);c.style.transform=`translateZ(${Rr*.93}px) rotateY(${a}deg) translateZ(${-Rr}px)`;c.style.opacity=ab>88?0:ab>72?(88-ab)/16:1;c.style.pointerEvents=ab>72?'none':'auto'})}
-(function tick(){if(!drag){if(tg!==null){const d=tg-th;th+=d*.12;if(Math.abs(d)<.1){th=tg;tg=null}}else th+=vel}lay();requestAnimationFrame(tick)})();
+let ringOn=false,ringRaf=0;function tick(){ringRaf=0;if(!ringOn||document.hidden)return;if(!drag){if(tg!==null){const d=tg-th;th+=d*.12;if(Math.abs(d)<.1){th=tg;tg=null}}else th+=vel}lay();ringRaf=requestAnimationFrame(tick)}
+const ringGo=()=>{if(ringOn&&!ringRaf&&!document.hidden)ringRaf=requestAnimationFrame(tick)};
+new IntersectionObserver(es=>es.forEach(e=>{ringOn=e.isIntersecting;ringGo()}),{rootMargin:'200px'}).observe(wrap);document.addEventListener('visibilitychange',ringGo);lay();
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!hero.closest('[hidden]')){const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.05}).observe(hero);
 wrap.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;tg=null;wrap.setPointerCapture(e.pointerId)});wrap.addEventListener('pointermove',e=>{if(drag){th+=(e.clientX-lx)*.12;lx=e.clientX}});wrap.addEventListener('pointerup',()=>drag=false);
 wrap.addEventListener('mouseenter',()=>{if(!rm)vel=-0.012});wrap.addEventListener('mouseleave',()=>{if(!rm)vel=-0.045});
 const snap=x=>{tg=Math.round((th+x*st)/st)*st};$('#prev').onclick=()=>snap(1);$('#next').onclick=()=>snap(-1);
