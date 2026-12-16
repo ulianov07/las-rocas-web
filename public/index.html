@@ -711,6 +711,8 @@ html[data-theme=dia] .lang-m{background:rgba(255,255,255,.7);border-color:rgba(2
  .burger{width:38px;height:38px;gap:4px}.burger i{width:17px}
  .burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 }
+/* Celular: el video de portada se recorre hacia la derecha, donde luce el hotel */
+@media(max-width:760px){.hero video{object-position:72% center}}
 /* Cambio suave entre día y noche */
 html.mode-anim body,html.mode-anim body *{transition:background-color .6s,color .6s,border-color .6s,box-shadow .6s!important}
 
